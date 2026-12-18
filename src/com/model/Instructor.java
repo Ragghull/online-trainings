@@ -1,24 +1,23 @@
 package com.model;
 
-// [Concept] Model / POJO class: a Java object that represents one row of the 'instructor' idea in the DB.
-// [Concept] Encapsulation: fields are private, and are read/changed only through public getters and setters.
+// model class for instructor table
+// private fields + getters/setters (encapsulation)
 public class Instructor {
     private long id;
     private String name;
     private double salary;
-    // [Concept] HAS-A (composition): we keep a User OBJECT here instead of a user_id number (object-oriented foreign key)
+    // has-a: User object instead of user_id
     private User user;
-    // [Concept] HAS-A (composition): we keep a Contact OBJECT here instead of a contact_id number (object-oriented foreign key)
+    // has-a: Contact object instead of contact_id
     private Contact contact;
-    // [Concept] HAS-A (composition): we keep an Address OBJECT here instead of an address_id number (object-oriented foreign key)
+    // has-a: Address object instead of address_id
     private Address address;
 
-    // [Concept] No-argument (default) constructor: creates an empty object, then we fill it with setters
+    // default constructor
     public Instructor() {
     }
 
-    // [Concept] Parameterized constructor: creates the object with all values at once.
-    // [Concept] this.x = x: 'this' means the current object's field, the right side is the parameter
+    // constructor with all fields
     public Instructor(long id, String name, double salary, User user, Contact contact, Address address) {
         this.id = id;
         this.name = name;
@@ -28,7 +27,7 @@ public class Instructor {
         this.address = address;
     }
 
-    // [Concept] Getters return a field's value, setters change it (this is how other classes reach private fields)
+    // getters and setters
     public long getId() {
         return id;
     }
@@ -77,7 +76,7 @@ public class Instructor {
         this.contact = contact;
     }
 
-    // [Concept] toString() overridden: decides what is printed when we print this object (instead of ClassName@hashcode)
+    // toString for printing the object
     @Override
     public String toString() {
         return "Instructor{" +

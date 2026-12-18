@@ -1,13 +1,9 @@
 package com.utility.mutithread;
 
-// [Concept] WITH threads: JAVA and SQL uploads run AT THE SAME TIME in two threads.
-// Total is about 3 seconds instead of 6. That is the benefit of multithreading.
 public class WithThread {
     void main() throws InterruptedException {
         long startTime = System.currentTimeMillis(); // this is done by main thread
         // Create a custom thread to upload java videos
-        // [Concept] new Thread(lambda): creates a thread object; the lambda is the Runnable task it will run
-        // [Concept] checked InterruptedException inside the lambda must be caught, so we wrap it in RuntimeException
         Thread t1 = new Thread(() -> {
                 try {
                     uploadVideos("JAVA");
@@ -26,13 +22,11 @@ public class WithThread {
         }  ); // T2
 
         // start the threads
-        // [Concept] start(): creates a NEW thread and runs the task in parallel (calling run() directly would NOT create a thread)
         t1.start();
         t2.start();
 
         // delay main until the custom threads are done
 
-        // [Concept] join(): the main thread WAITS here until that thread finishes
         t1.join(); // main will wait for further execution until t1 is done
         t2.join(); // main will wait for further execution until t2 is done
 

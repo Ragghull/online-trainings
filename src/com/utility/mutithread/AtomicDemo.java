@@ -2,16 +2,13 @@ package com.utility.mutithread;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-// [Concept] Atomic variables: another fix for the race condition, without synchronized/locks.
 public class AtomicDemo { // this is an alternative to Synchronized...
-    // [Concept] AtomicInteger: a thread-safe int; its operations happen as ONE step that cannot be interrupted
     AtomicInteger count = new AtomicInteger(0);
 
     void main() throws InterruptedException {
         // Runnable interface allows u to define the task for ur threads
         Runnable task = () -> {
             for(int i=0;i<100000;i++){
-                // [Concept] incrementAndGet(): thread-safe version of count++ (adds 1 and returns the new value)
                 count.incrementAndGet();
             }
         };

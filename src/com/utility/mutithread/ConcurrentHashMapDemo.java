@@ -4,11 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-// [Concept] ConcurrentHashMap IS thread-safe: many threads can put at the same time safely,
-// so map.size() is always 200000. Use it instead of HashMap when threads share a map.
 public class ConcurrentHashMapDemo {
 
-    // [Concept] Map interface on the left, ConcurrentHashMap object on the right (polymorphism)
     static Map<Integer, String> map = new ConcurrentHashMap<>();
 
     void main() throws InterruptedException {

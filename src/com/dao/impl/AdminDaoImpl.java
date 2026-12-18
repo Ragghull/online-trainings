@@ -14,13 +14,10 @@ import java.util.Scanner;
 import java.util.function.ToIntFunction;
 import java.util.stream.Collectors;
 
-// [Concept] implements: this class promises to write the body of EVERY method in the interface.
-// DaoImpl = business-logic (service) layer: validations / stream logic here, SQL stays in the repository.
+// implements the dao interface
 public class AdminDaoImpl implements AdminDao {
-    // [Concept] HAS-A: repository object used to get data from the DB (Mockito replaces it with a fake in tests)
     AdminRepository adminRepository = new AdminRepository();
     Scanner sc = new Scanner(System.in);
-    // [Concept] @Override: tells the compiler 'this method comes from the interface'; a typo in the name becomes a compile error.
     @Override
     public List<CourseDto> getCourseInfo() {
         return adminRepository.getCourseInfo();
@@ -33,10 +30,10 @@ public class AdminDaoImpl implements AdminDao {
 
     @Override
     public List<CourseDto> getCourseSortedbyFee() {
-        return adminRepository.getCourseInfo()           // 1. all courses from the DB
-                .stream()                                 // 2. List → stream
-                .sorted(Comparator.comparing(CourseDto::fee))   // 3. sort by fee, low → high
-                .toList();                                // 4. stream → List
+        return adminRepository.getCourseInfo() // all courses from db
+                .stream() // list to stream
+                .sorted(Comparator.comparing(CourseDto::fee)) // sort by fee low to high
+                .toList(); // stream to list
     }
 
     @Override
@@ -46,9 +43,7 @@ public class AdminDaoImpl implements AdminDao {
 
         List<String> listDept =
                 list.stream()    // convert List to stream
-                        // [Concept] Stream map(): converts each element into something else (CourseDto -> department name String)
                         .map(c-> c.departmentName())  // reduce list to only department names
-                        // [Concept] distinct(): removes repeated values
                         .distinct()  // ignore duplicates
                         .toList(); // re-convert back to List
 
@@ -59,12 +54,10 @@ public class AdminDaoImpl implements AdminDao {
         int input = sc.nextInt();
         if(input < 1 || input > listDept.size()){
             IO.println("Invalid dept..");
-            // [Concept] List.of(): an empty, unmodifiable list (safer than returning null)
             return List.of();
         }
         List<CourseDto> filteredList =
                 list.stream()  // Only those elements that satisfy the condition stay in the list.
-                        // [Concept] Stream filter(): keeps only elements where the condition (lambda) is true
                         .filter(dto -> dto.departmentName().equals(listDept.get(input-1)))
                         .toList();
 
@@ -85,7 +78,6 @@ public class AdminDaoImpl implements AdminDao {
             case 1->{
                 IO.println("-----------All Courses sorted by fee ASC order---------");
                 return list.stream()
-                        // [Concept] sorted(Comparator): sorts using our Comparator class CourseSortUtility (fee ASC)
                         .sorted(new CourseSortUtility())
                         // .sorted((CourseDto c1, CourseDto c2) -> (int)(c1.fee() - c2.fee())) // here the compare logic of fee in ASC order must go
                         .toList();
@@ -93,7 +85,6 @@ public class AdminDaoImpl implements AdminDao {
             case 2->{
                 return
                         list.stream()
-                                // [Concept] Lambda as Comparator: c2 - c1 gives DESC order (bigger fee first)
                                 .sorted((CourseDto c1, CourseDto c2) -> { // here the compare logic of fee in DESC order must go
                                     return (int)(c2.fee() - c1.fee());  //  400 300
                                 })
@@ -102,13 +93,11 @@ public class AdminDaoImpl implements AdminDao {
             case 3->{
                 return  list.stream()
                         // .sorted((CourseDto c1, CourseDto c2) ->  c1.courseId() - c2.courseId() )
-                        // [Concept] Comparator.comparing + method reference: sort by courseId in natural (ASC) order
                         .sorted(Comparator.comparing(CourseDto::courseId))
                         .toList();
             }
             case 4->{
                 return  list.stream()
-                        // [Concept] compareToIgnoreCase: alphabetical String comparison ignoring capital/small letters
                         .sorted((CourseDto c1, CourseDto c2) -> c1.courseName().compareToIgnoreCase(c2.courseName()))
                         .toList();
             }
@@ -120,31 +109,19 @@ public class AdminDaoImpl implements AdminDao {
 
     }
 
-    /*
-     * Feature : View instructor info
-     * Menu    : Admin option 4
-     * Flow    : AdminController -> AdminDao -> AdminDaoImpl -> AdminRepository.getInstructorInfo -> SELECT LEFT JOIN
-     */
+    // admin option 4 - view instructor info
     @Override
     public List<InstructorDto> getInstructorInfo() {
-        return adminRepository.getInstructorInfo(); // just pass the DB list to the controller
+        return adminRepository.getInstructorInfo();
     }
 
-    /*
-     * Feature : Onboard instructor
-     * Menu    : Admin option 1
-     * Flow    : AdminController -> AdminDao -> AdminDaoImpl -> AdminRepository.onboardInstructor -> 3 INSERTs in a transaction
-     */
+    // admin option 1 - onboard instructor
     @Override
     public boolean onboardInstructor(Instructor instructor) {
         return adminRepository.onboardInstructor(instructor);
     }
 
-    /*
-     * Feature : Delete a learner
-     * Menu    : Admin option 7
-     * Flow    : AdminController -> AdminDao -> AdminDaoImpl -> AdminRepository.deleteLearner -> 4 DELETEs in a transaction
-     */
+    // admin option 7 - delete a learner
     @Override
     public boolean deleteLearner(int learnerId) {
         return adminRepository.deleteLearner(learnerId);

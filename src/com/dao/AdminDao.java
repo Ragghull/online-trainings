@@ -7,8 +7,7 @@ import com.model.Instructor;
 
 import java.util.List;
 
-// [Concept] Interface: a contract. It lists WHAT methods exist (no body).
-// The DaoImpl class 'implements' it and writes HOW they work. Controllers use only this interface (loose coupling).
+// interface - only method declarations
 public interface AdminDao {
     List<CourseDto> getCourseInfo();
 
@@ -18,13 +17,13 @@ public interface AdminDao {
 
     List<CourseDto> getCourseInfoWithSorting();
 
-    // Admin option 4: list of all instructors with their login username and email
+    // view instructors
     List<InstructorDto> getInstructorInfo();
 
-    // Admin option 1: save a new instructor (user + contact + instructor), returns true if saved
+    // onboard instructor
     boolean onboardInstructor(Instructor instructor);
 
-    // Admin option 7: delete a learner and all its rows, returns true if deleted
+    // delete learner
     boolean deleteLearner(int learnerId);
 
     List<CourseDto> getCourseSortedbyFee();

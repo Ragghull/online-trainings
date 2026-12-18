@@ -6,9 +6,7 @@ import com.model.Student;
 
 import java.util.List;
 
-// [Concept] Sample interface made only to practise JUnit testing (not part of the LMS menus).
-// [Concept] Interface: a contract. It lists WHAT methods exist (no body).
-// The DaoImpl class 'implements' it and writes HOW they work. Controllers use only this interface (loose coupling).
+// interface - only method declarations
 public interface MySampleDao {
     int sum(int x,int y);
 

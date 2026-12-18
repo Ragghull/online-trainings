@@ -14,7 +14,6 @@ import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.List;
 
-// [Concept] Pure JUnit test (no Mockito, no DB): tests the logic in MySampleDaoImpl
 public class MySampleDaoTest {
     MySampleDao dao = new MySampleDaoImpl();
     List<Student> list;
@@ -24,7 +23,6 @@ public class MySampleDaoTest {
     Student s4;
     Student s5;
 
-    // [Concept] @BeforeEach: runs before EVERY test, so each test starts with fresh students
     @BeforeEach  // before each test case
     public void init(){
         s1 = new Student(1, 23, "harry", "london");
@@ -39,7 +37,6 @@ public class MySampleDaoTest {
     @Test
     public void sum(){
         // use case 1 : both positive
-        // [Concept] Assertions.assertEquals(expected, actual): test passes only if both are equal
         Assertions.assertEquals(9, dao.sum(4,5));
         // UC 2: +ve + -ve
         Assertions.assertEquals(-1, dao.sum(4,-5));
@@ -51,8 +48,6 @@ public class MySampleDaoTest {
     @Test
     public void computeGrade(){
         // UC 1: list is null and empty
-        // [Concept] assertThrows(Exception.class, () -> code): passes if the code THROWS that exception;
-        // it returns the exception, so we also check its getMessage()
         Assertions.assertEquals("List cannot be null or empty" ,
                 Assertions.assertThrows(InvalidListException.class,
                                 ()-> dao.computeGrade(null))
@@ -135,11 +130,9 @@ public class MySampleDaoTest {
         Assertions.assertEquals(expectedAscList, dao.sortStudentByAge(list, SortDirection.ASC));
 
         // UC 3: Sort by descending
-        // [Concept] reversed(): the same list in opposite order (Java 21+), so DESC = reversed ASC
         Assertions.assertEquals(expectedAscList.reversed(), dao.sortStudentByAge(list, SortDirection.DESC));
     }
 
-    // [Concept] @AfterEach: runs after EVERY test, to clean up
     @AfterEach // after each test case
     public void destroy(){
         // making null makes object eligible for garbage collector System.gc()

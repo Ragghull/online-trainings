@@ -1,23 +1,22 @@
 package com.model;
 
-// [Concept] Model / POJO class: a Java object that represents one row of the 'department' idea in the DB.
-// [Concept] Encapsulation: fields are private, and are read/changed only through public getters and setters.
+// model class for department table
+// private fields + getters/setters (encapsulation)
 public class Department {
     private long id;
     private String name;
 
-    // [Concept] No-argument (default) constructor: creates an empty object, then we fill it with setters
+    // default constructor
     public Department() {
     }
 
-    // [Concept] Parameterized constructor: creates the object with all values at once.
-    // [Concept] this.x = x: 'this' means the current object's field, the right side is the parameter
+    // constructor with all fields
     public Department(long id, String name) {
         this.id = id;
         this.name = name;
     }
 
-    // [Concept] Getters return a field's value, setters change it (this is how other classes reach private fields)
+    // getters and setters
     public long getId() {
         return id;
     }
@@ -34,7 +33,7 @@ public class Department {
         this.name = name;
     }
 
-    // [Concept] toString() overridden: decides what is printed when we print this object (instead of ClassName@hashcode)
+    // toString for printing the object
     @Override
     public String toString() {
         return "Department{" +
